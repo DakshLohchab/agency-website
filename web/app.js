@@ -176,27 +176,36 @@ const services = [
   "Monthly package",
 ];
 function inquire(kind = "quote", service = "Undecided", conceptName = "") {
+  const contact = kind === "contact";
   const help = kind === "support";
   const call = kind === "call";
   const id = crypto.randomUUID();
   show(
-    help ? "Contact support" : call ? "Request a call" : "Start a project",
+    contact
+      ? "Send a message"
+      : help
+        ? "Contact support"
+        : call
+          ? "Request a call"
+          : "Start a project",
     `
-  <p>${help ? "Tell us what happened and include your reference if available." : call ? "Suggest a time and time zone. We’ll confirm availability by email." : "Tell us about your product. We’ll review your brief and reply by email with next steps."}</p>
+  <p>${contact ? "Ask us about a project, partnership or anything else. We’ll reply to the email you provide." : help ? "Tell us what happened and include your reference if available." : call ? "Suggest a time and time zone. We’ll confirm availability by email." : "Tell us about your product. We’ll review your brief and reply by email with next steps."}</p>
   <form>
-  <label>Brand name<input name="brand" autocomplete="organization" required maxlength="120"></label>
-  <label>Work email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+  <label>${contact ? "Name or brand" : "Brand name"}<input name="brand" autocomplete="${contact ? "name" : "organization"}" required maxlength="120"></label>
+  <label>${contact ? "Email" : "Work email"}<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
   ${
-    help
-      ? `<label>Topic<select name="kind"><option value="support">General support</option><option value="refund">Refund</option><option value="legal">Usage rights or legal</option><option value="complaint">Complaint</option></select></label>`
-      : `
+    contact
+      ? ""
+      : help
+        ? `<label>Topic<select name="kind"><option value="support">General support</option><option value="refund">Refund</option><option value="legal">Usage rights or legal</option><option value="complaint">Complaint</option></select></label>`
+        : `
   <label>Product link (optional)<input type="url" placeholder="https://" name="url" maxlength="2000" pattern="https?://.+"></label>
   ${call ? "" : '<label>Service<select name="service">' + services.map((s) => "<option " + (s === service ? "selected" : "") + ">" + s + "</option>").join("") + "</select></label>"}`
   }
-  <label>${help ? "How can we help?" : call ? "Preferred time and project details" : "What do you have in mind?"}<textarea name="message" required minlength="3" maxlength="2000">${conceptName ? "I’m interested in a concept like " + conceptName + ". " : ""}</textarea></label>
+  <label>${contact ? "Message" : help ? "How can we help?" : call ? "Preferred time and project details" : "What do you have in mind?"}<textarea name="message" required minlength="3" maxlength="2000">${conceptName ? "I’m interested in a concept like " + conceptName + ". " : ""}</textarea></label>
   <input hidden type="hidden" name="company_fax">
   <label class="check"><input type="checkbox" name="consent" required>I agree that Frameform can store these details and contact me about this request.</label>
-  <button class="btn blue">${help ? "Submit ticket" : call ? "Send call request" : "Request a quote"}</button></form>`,
+  <button class="btn blue">${contact ? "Send message" : help ? "Submit ticket" : call ? "Send call request" : "Request a quote"}</button></form>`,
   );
   handle(async (fields) => {
     const key = screen;
@@ -209,7 +218,13 @@ function inquire(kind = "quote", service = "Undecided", conceptName = "") {
     });
     if (key !== screen) return;
     show(
-      help ? "Ticket received" : call ? "Call requested" : "Brief received",
+      contact
+        ? "Message received"
+        : help
+          ? "Ticket received"
+          : call
+            ? "Call requested"
+            : "Brief received",
       `<p>Save your reference for follow-up. ${call ? "Your time is pending confirmation." : "We’ll review your request and respond by email."}</p><p class="ref"></p><button class="btn blue">Done</button>`,
     );
     $(".ref").textContent = result.id;

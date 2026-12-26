@@ -51,7 +51,8 @@
         >
         <nav id="nav">
           <a href="#work">Work</a><a href="#services">Services</a
-          ><a href="#process">Process</a><a href="#faq">FAQ</a>
+          ><a href="#process">Process</a><a href="#faq">FAQ</a
+          ><a href="#contact">Contact</a>
         </nav>
         <button class="btn small" data-request="quote">
           Start a project <svg><use href="#up" /></svg>
@@ -287,18 +288,58 @@
           </details>
         </div>
       </section>
-      <section class="end">
+      <section class="end" id="contact" aria-labelledby="contact-heading">
         <div class="wrap">
-          <h2>What’s your product?</h2>
-          <button class="btn blue" data-request="quote">
-            Start a project <svg><use href="#up" /></svg>
-          </button>
+          <div class="reach">
+            <h2 id="contact-heading">Contact Frameform</h2>
+            <p>
+              Have a question or a collaboration in mind? Send us a message and
+              we’ll reply by email.
+            </p>
+            <button class="btn blue" data-request="contact">
+              Send a message <svg><use href="#up" /></svg>
+            </button>
+            <div class="contact-options">
+              <button data-request="call">
+                Request a call <svg><use href="#arrow" /></svg>
+              </button>
+              <button data-request="support">
+                Get support <svg><use href="#arrow" /></svg>
+              </button>
+            </div>
+          </div>
+          <div class="directory">
+            <h3>Contact details <span>Demo</span></h3>
+            <dl>
+              <div>
+                <dt>Email</dt>
+                <dd>hello@frameform.example</dd>
+              </div>
+              <div>
+                <dt>Phone &amp; WhatsApp</dt>
+                <dd>+1 (202) 555-0147</dd>
+              </div>
+              <div>
+                <dt>Instagram</dt>
+                <dd>@frameform.studio</dd>
+              </div>
+              <div>
+                <dt>LinkedIn</dt>
+                <dd>Frameform Studio</dd>
+              </div>
+            </dl>
+            <p>
+              These details are examples. Use the forms on this site to reach
+              the team.
+            </p>
+          </div>
         </div>
       </section>
     </main>
     <footer class="wrap">
       <a class="brand" href="/"
         ><img src="/assets/mark.svg" width="30" alt="" />Frameform</a
+      ><a href="#contact">Contact</a
       ><button data-request="support">Support</button
       ><button id="privacy">Privacy</button
       ><button id="client">Client access</button>

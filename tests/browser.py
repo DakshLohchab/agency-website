@@ -88,6 +88,24 @@ try:
 
         page.set_viewport_size({"width": 390, "height": 844})
         click("#menu")
+        click('#nav a[href="#contact"]')
+        click("#contact [data-request=contact]")
+        fill(
+            brand="Alex",
+            email="alex@example.com",
+            message="Can we discuss a partnership?",
+        )
+        click("[name=consent]")
+        click("#body button")
+        contact_ref = page.locator(".ref").inner_text()
+        assert "Message received" in page.locator("#title").inner_text()
+        assert '"kind": "contact"' in run("show", contact_ref)
+        click("#body button")
+        for kind in ["call", "support"]:
+            click(f"#contact [data-request={kind}]")
+            assert page.locator("dialog form").is_visible()
+            page.keyboard.press("Escape")
+        click("#menu")
         click("#nav a")
         click('.filters button:has-text("Beauty")')
         assert page.locator(".gallery button:visible").count() == 1

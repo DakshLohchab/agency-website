@@ -330,3 +330,22 @@ def test_unconfigured(api, monkeypatch):
     monkeypatch.delenv("ALLOW_TEST_PAYMENTS")
     assert api.post("/api/checkout").status_code == 503
     assert api.get("/api/project").json()["checkout_enabled"] is False
+
+
+def test_general_contact_is_readable_by_staff_only(api):
+    ref = submit(
+        api,
+        kind="contact",
+        brand="Alex",
+        message="How do you handle a two-product launch?",
+    )
+    with s.transaction() as db:
+        request = s.staff(db, ref)
+        assert request.state == "OPEN"
+        assert request.inquiry["kind"] == "contact"
+        assert request.inquiry["email"] == inquiry["email"]
+        assert request.inquiry["message"] == "How do you handle a two-product launch?"
+    assert (
+        api.get("/api/project", headers={"Authorization": "Bearer " + ref}).status_code
+        == 401
+    )

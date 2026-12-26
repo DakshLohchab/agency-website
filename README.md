@@ -15,6 +15,10 @@ python -m uvicorn studio:app --port 3000
 
 Open http://localhost:3000. Local requests persist in `private/studio.db`. The server creates its tables on first start. Stop and restart the process to pick up Python changes. The application serves only the `web/` directory as static content. GitHub Pages alone cannot run this application.
 
+## Contact the studio
+
+The Contact section lists clearly marked, non-clickable demo details. Replace them in `web/index.html` with verified business channels before launch. The message form saves an OPEN request of kind `contact` in the inbox. View it with the commands below, reply manually by email and track its status with the support command. A call request records a preferred time for staff to confirm.
+
 ## Operate the studio
 
 The web form creates a durable request and an event in one transaction. Look up incoming requests from a private shell on the server. Use the same environment variables, database and file storage for the CLI and server. No admin routes are exposed on the public site.

@@ -200,7 +200,7 @@ class Input(BaseModel):
 
 class Inquiry(Input):
     request_id: UUID4
-    kind: Literal["quote", "call", "support", "refund", "legal", "complaint"]
+    kind: Literal["quote", "call", "contact", "support", "refund", "legal", "complaint"]
     brand: str = Field(min_length=1, max_length=120)
     email: EmailStr
     url: HttpUrl | None = None
@@ -232,6 +232,7 @@ def create(data: Inquiry, request: Request):
                 "quote": "QUOTE_REQUESTED",
                 "call": "CALL_REQUESTED",
                 "support": "OPEN",
+                "contact": "OPEN",
             }.get(data.kind, "ESCALATED")
             p = Project(id=uid(), request_id=key, inquiry=info, state=status)
             db.add(p)

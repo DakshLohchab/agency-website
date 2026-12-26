@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Frameform — AI product ad studio</title>
+    <meta
+      name="description"
+      content="AI-powered vertical video ads for product brands. Explore creative concepts, commission a single ad or plan a monthly series."
+    />
+    <link rel="icon" href="/assets/mark.svg" />
+    <link
+      rel="preload"
+      as="font"
+      href="/assets/manrope.woff2"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="stylesheet" href="/style.css" />
+    <script defer src="/app.js"></script>
+  </head>
+  <body>
+    <svg class="symbols" aria-hidden="true">
+      <defs>
+        <symbol id="up" viewBox="0 0 24 24">
+          <path d="M5 19 19 5M6 5h13v13" />
+        </symbol>
+        <symbol id="arrow" viewBox="0 0 24 24">
+          <path d="M3.5 12h17M13 5l7 7-7 7" />
+        </symbol>
+        <symbol id="cross" viewBox="0 0 24 24">
+          <path d="M5 5l14 14M19 5 5 19" />
+        </symbol>
+        <symbol id="grid" viewBox="0 0 24 24">
+          <rect x="3" y="3" width="7" height="7" rx="1.5" />
+          <rect x="14" y="3" width="7" height="7" rx="1.5" />
+          <rect x="3" y="14" width="7" height="7" rx="1.5" />
+          <rect x="14" y="14" width="7" height="7" rx="1.5" />
+        </symbol>
+      </defs>
+    </svg>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" href="/"
+          ><img
+            src="/assets/mark.svg"
+            width="37"
+            height="35"
+            alt=""
+          />Frameform</a
+        >
+        <nav id="nav">
+          <a href="#work">Work</a><a href="#services">Services</a
+          ><a href="#process">Process</a><a href="#faq">FAQ</a>
+        </nav>
+        <button class="btn small" data-request="quote">
+          Start a project <svg><use href="#up" /></svg>
+        </button>
+        <button
+          id="menu"
+          aria-label="Toggle navigation"
+          aria-expanded="false"
+          aria-controls="nav"
+        >
+          <svg viewBox="0 0 24 24"><path d="M2 8h20M2 16h20" /></svg>
+        </button>
+      </div>
+    </header>
+    <main>
+      <section
+        class="hero"
+        aria-label="Featured ad concepts"
+        aria-roledescription="carousel"
+        data-slide="0"
+      >
+        <div class="art">
+          <img
+            alt="Silver headphones suspended in a ribbon of water"
+            src="/assets/aero.webp"
+            fetchpriority="high"
+          /><img
+            alt="Zest soda and fresh orange slices"
+            src="/assets/zest.webp"
+            loading="lazy"
+          /><img
+            alt="Sola serum and a translucent green leaf"
+            src="/assets/sola.webp"
+            loading="lazy"
+          />
+        </div>
+        <div class="wrap stage">
+          <div class="pitch">
+            <div class="eyebrow"><i></i>AI product ad studio</div>
+            <h1>Your product,<br /><span>in motion.</span></h1>
+            <p>
+              We create cinematic, 15-second AI video ads for product brands.
+              Built for Reels, TikTok and Shorts.
+            </p>
+            <div class="actions">
+              <button class="btn blue" data-request="quote">
+                Start a project <svg><use href="#up" /></svg>
+              </button>
+              <a href="#work" class="btn outline"
+                ><svg><use href="#grid" /></svg>Explore work</a
+              >
+            </div>
+          </div>
+          <div class="slider">
+            <div class="paging">
+              <button class="circle" aria-label="Previous concept" id="prev">
+                <svg><use href="#arrow" /></svg></button
+              ><button class="circle" aria-label="Next concept" id="next">
+                <svg><use href="#arrow" /></svg>
+              </button>
+              <span id="count">01</span>
+              <div class="track"></div>
+              03
+            </div>
+            <button id="feature" aria-live="polite">
+              <span>Aero</span><b></b>Audio<svg><use href="#up" /></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+      <section id="work" class="wrap band">
+        <div class="row">
+          <h2>Selected concepts</h2>
+          <div class="filters" role="group" aria-label="Filter concepts">
+            <button aria-pressed="true">All</button
+            ><button aria-pressed="false">Beverage</button
+            ><button aria-pressed="false">Beauty</button
+            ><button aria-pressed="false">Audio</button>
+          </div>
+        </div>
+        <div class="gallery">
+          <button data-work="1">
+            <img
+              loading="lazy"
+              alt="Zest sparkling orange"
+              src="/assets/zest.webp"
+            /><strong
+              >Citrus burst <svg><use href="#up" /></svg></strong
+            >Zest · Beverage
+          </button>
+          <button data-work="2">
+            <img
+              loading="lazy"
+              alt="Sola serum"
+              src="/assets/sola.webp"
+            /><strong
+              >Morning dew <svg><use href="#up" /></svg></strong
+            >Sola · Beauty
+          </button>
+          <button data-work="0">
+            <img
+              loading="lazy"
+              alt="Aero headphones"
+              src="/assets/aero.webp"
+            /><strong
+              >Liquid sound <svg><use href="#up" /></svg></strong
+            >Aero · Audio
+          </button>
+        </div>
+        <p class="caption">
+          Original studio concepts. Select a still to explore the shot plan.
+        </p>
+      </section>
+      <section class="tint" id="services">
+        <div class="wrap band">
+          <h2>Ways to work together</h2>
+          <div class="offers">
+            <article>
+              <h3>Single ad</h3>
+              <p>
+                One product, one vertical film. Start with a concept you’ve
+                previewed or ask for a new direction.
+              </p>
+              <button data-request="quote">
+                Request a quote <svg><use href="#arrow" /></svg>
+              </button>
+            </article>
+            <article>
+              <h3>Creative bundle</h3>
+              <p>
+                Try different openings, product angles or calls to action across
+                a set of ads for one campaign.
+              </p>
+              <button data-request="quote">
+                Plan a bundle <svg><use href="#arrow" /></svg>
+              </button>
+            </article>
+            <article>
+              <h3>Monthly package</h3>
+              <p>
+                Plan a series of launches with an agreed number of videos,
+                review rounds and delivery dates each month.
+              </p>
+              <button data-request="quote">
+                Discuss a package <svg><use href="#arrow" /></svg>
+              </button>
+            </article>
+          </div>
+        </div>
+      </section>
+      <section class="wrap band split" id="process">
+        <div>
+          <h2>How it works</h2>
+          <button class="btn" data-request="call">
+            Request a call <svg><use href="#up" /></svg>
+          </button>
+        </div>
+        <ol>
+          <li>
+            <h3>Share the product</h3>
+            <p>
+              Send your product link and campaign goal. We agree on the creative
+              direction, usage rights, timing and price with you.
+            </p>
+          </li>
+          <li>
+            <h3>Review the cut</h3>
+            <p>
+              We build a three-shot story around your product and check the
+              details against your references. Review a watermarked draft and
+              leave feedback privately.
+            </p>
+          </li>
+          <li>
+            <h3>Get your film</h3>
+            <p>
+              Once you approve the final version and payment clears, download
+              the clean master from your private project page.
+            </p>
+          </li>
+        </ol>
+      </section>
+      <section id="faq" class="wrap band split">
+        <h2>Questions</h2>
+        <div>
+          <details>
+            <summary>What do I need to get started?</summary>
+            <p>
+              Start with a product link and a short description of your
+              audience. For production, we’ll ask for approved images,
+              packaging, logos and evidence for any product claims.
+            </p>
+          </details>
+          <details>
+            <summary>What format do you deliver?</summary>
+            <p>
+              Our starting format is a 15-second vertical MP4 in 9:16. We
+              confirm resolution, captions, audio rights and any extra versions
+              in your quote.
+            </p>
+          </details>
+          <details>
+            <summary>How much does an ad cost?</summary>
+            <p>
+              We quote each project based on production, usage and variations.
+              Your quote sets out the total, fees, taxes, license, revisions and
+              cancellation terms before checkout.
+            </p>
+          </details>
+          <details>
+            <summary>Can I request changes?</summary>
+            <p>
+              Yes. Use your private review page to leave feedback. We’ll confirm
+              the cost of any work outside your agreed rounds before proceeding.
+            </p>
+          </details>
+          <details>
+            <summary>Can I use a watermarked preview?</summary>
+            <p>
+              Previews are for private review. Your agreement defines where and
+              how you can publish the approved clean version.
+            </p>
+          </details>
+          <details>
+            <summary>How do I get help with an order?</summary>
+            <p>
+              Include your reference number if you have it. We’ll review the
+              issue and reply by email.
+            </p>
+            <button data-request="support">
+              Contact support <svg><use href="#arrow" /></svg>
+            </button>
+          </details>
+        </div>
+      </section>
+      <section class="end">
+        <div class="wrap">
+          <h2>What’s your product?</h2>
+          <button class="btn blue" data-request="quote">
+            Start a project <svg><use href="#up" /></svg>
+          </button>
+        </div>
+      </section>
+    </main>
+    <footer class="wrap">
+      <a class="brand" href="/"
+        ><img src="/assets/mark.svg" width="30" alt="" />Frameform</a
+      ><button data-request="support">Support</button
+      ><button id="privacy">Privacy</button
+      ><button id="client">Client access</button>
+    </footer>
+    <dialog aria-labelledby="title">
+      <button class="circle close" aria-label="Close">
+        <svg><use href="#cross" /></svg>
+      </button>
+      <div id="body"></div>
+    </dialog>
+  </body>
+</html>
